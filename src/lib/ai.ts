@@ -1,9 +1,9 @@
 import { supabase } from "@/integrations/supabase/client";
 import { track, trackStep } from "@/lib/analytics";
 import { getGuestKey } from "@/lib/guest";
-import { providerErrorMessage, canRetryAI } from "../../supabase/functions/_shared/ai-error-policy";
+import { providerErrorMessage, canRetryAI, canRecoverAI } from "../../supabase/functions/_shared/ai-error-policy";
 
-export { canRetryAI };
+export { canRetryAI, canRecoverAI };
 
 export type Level = "strong" | "medium" | "weak" | "missing";
 
@@ -53,7 +53,7 @@ export function aiMessage(e: unknown) {
 
 async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.functions.invoke<T>(name, {
-    body: { guestKey: getGuestKey(), ...body },
+    body: { guestKey: getGuestKey(), recoverAccess: true, ...body },
   });
   if (error) {
     let detail = error.message;

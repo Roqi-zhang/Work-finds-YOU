@@ -12,7 +12,7 @@ export async function loadInterviewSearches(): Promise<Record<string, InterviewR
 }
 
 async function call(body: Record<string, unknown>): Promise<InterviewRecord> {
-  const { data, error } = await supabase.functions.invoke<{ record: InterviewRecord }>("interview-search", { body });
+  const { data, error } = await supabase.functions.invoke<{ record: InterviewRecord }>("interview-search", { body: { ...body, recoverAccess: true } });
   if (error) {
     const ctx = (error as unknown as { context?: Response }).context;
     let msg = error.message, status = 500;

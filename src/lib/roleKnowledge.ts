@@ -5,12 +5,12 @@ export type RoleEntry = { dimensionKey: string; title: string; explanation: stri
 export type RoleKnowledge = { snapshotId: string; version: string; summary: string; sources: RoleSource[]; entries: RoleEntry[]; retrievedAt: string; packStatus: string; packVersion: string | null; disclaimer: string; attribution: string; missingPlatforms?: string[] };
 export class RoleResearchError extends Error { constructor(message: string, public status: number) { super(message); } }
 
-export async function researchRole(jobProfileId: string, onProgress: (s: string) => void): Promise<RoleKnowledge> {
+export async function researchRole(jobProfileId: string, onProgress: (s: string) => void, recoverAccess = false): Promise<RoleKnowledge> {
   const { data: auth } = await supabase.auth.getSession();
   const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/role-knowledge`, {
     method: "POST", headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
       Authorization: `Bearer ${auth.session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-    body: JSON.stringify({ jobProfileId, guestKey: getGuestKey() }),
+    body: JSON.stringify({ jobProfileId, guestKey: getGuestKey(), recoverAccess }),
   });
   if (!response.ok) { const body = await response.json(); throw new RoleResearchError(body.error || "资料补全暂不可用", response.status); }
   if (!response.headers.get("content-type")?.includes("ndjson")) return response.json();

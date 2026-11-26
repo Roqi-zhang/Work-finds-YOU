@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
     const { filePath, fileName } = body as { filePath?: string; fileName?: string };
     const fileData: string | undefined = typeof body.fileData === "string" ? body.fileData : undefined;
     const guestKey: string = typeof body.guestKey === "string" ? body.guestKey.slice(0, 64) : "";
+    const recoverAccess = body.recoverAccess === true;
     const targetJobProfileId: string | null =
       typeof body.targetJobProfileId === "string" && body.targetJobProfileId ? body.targetJobProfileId : null;
     if (!fileName || typeof fileName !== "string") return json({ error: "fileName 必填" }, 400);
@@ -226,6 +227,7 @@ Deno.serve(async (req) => {
       experienceRecords = cachedDoc.experience_records ?? [];
     } else {
       const a = await callAIJson<ExtractOut>({
+        recoverAccess,
         messages: [
           { role: "system", content: EXTRACT_SYSTEM },
           { role: "user", content: [{ type: "text", text: "请忠实读取这份简历。" }, block] },
@@ -305,6 +307,7 @@ Deno.serve(async (req) => {
       : `【评价标准】通用标准。${GENERIC_RUBRIC_NOTE}`;
 
     const b = await callAIJson<ProfileOut>({
+      recoverAccess,
       messages: [
         { role: "system", content: PROFILE_SYSTEM },
         {

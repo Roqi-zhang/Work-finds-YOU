@@ -29,6 +29,7 @@ Deno.serve(async (req) => {
     const { text } = await callAIText({
       maxTokens: 600,
       timeoutMs: 40000,
+      recoverAccess: body?.recoverAccess === true,
       messages: [
         {
           role: "system",

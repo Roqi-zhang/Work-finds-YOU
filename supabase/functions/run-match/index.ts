@@ -71,6 +71,7 @@ Deno.serve(async (req) => {
     const candidateProfileId: string | undefined =
       typeof body.candidateProfileId === "string" ? body.candidateProfileId : undefined;
     const force = body.force === true;
+    const recoverAccess = body.recoverAccess === true;
     if (!jobProfileId) return json({ error: "jobProfileId 必填" }, 400);
     if (!user && !guestKey) return json({ error: "请先登录后再使用 AI 分析" }, 401);
 
@@ -178,6 +179,7 @@ Deno.serve(async (req) => {
     const reference = matchReferenceBlock(snap?.payload as any);
 
     const { data, usage, model, latencyMs } = await callAIJson<MatchOut>({
+      recoverAccess,
       messages: [
         { role: "system", content: SYSTEM },
         {

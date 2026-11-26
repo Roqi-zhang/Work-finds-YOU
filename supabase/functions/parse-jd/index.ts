@@ -108,6 +108,7 @@ Deno.serve(async (req) => {
     const filePath: string | undefined = typeof body.filePath === "string" ? body.filePath : undefined;
     const fileData: string | undefined = typeof body.fileData === "string" ? body.fileData : undefined;
     const fileName: string = typeof body.fileName === "string" ? body.fileName : "jd.txt";
+    const recoverAccess = body.recoverAccess === true;
     const fileHash: string | undefined =
       typeof body.fileHash === "string" && /^[0-9a-f]{64}$/.test(body.fileHash) ? body.fileHash : undefined;
     if (!text && !filePath && !fileData) return json({ error: "请提供 JD 文本或文件" }, 400);
@@ -184,6 +185,7 @@ Deno.serve(async (req) => {
        comes back empty; a dedicated transcription pass is far more reliable. */
     if (block.type === "image_url") {
       const t = await callAIText({
+        recoverAccess,
         messages: [
           { role: "system", content: "你是 OCR 工具。逐字转录图片中的所有文字，保留原始顺序与换行，不要总结、不要翻译、不要添加任何解释。只输出转录文字。" },
           { role: "user", content: [{ type: "text", text: "请转录这张图片里的全部文字。" }, block] },
@@ -255,6 +257,7 @@ Deno.serve(async (req) => {
     } else {
       /* ---------- Call A : Layer 1 + Layer 2 ---------- */
       const a = await callAIJson<ExtractOut>({
+        recoverAccess,
         messages: [
           { role: "system", content: EXTRACT_SYSTEM },
           { role: "user", content: [{ type: "text", text: "请忠实读取这份岗位 JD。" }, block] },
@@ -275,6 +278,7 @@ Deno.serve(async (req) => {
 
       /* ---------- Call B : Layer 3 + Layer 4 ---------- */
       const b = await callAIJson<ProfileOut>({
+        recoverAccess,
         messages: [
           { role: "system", content: PROFILE_SYSTEM },
           {

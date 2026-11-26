@@ -1,6 +1,6 @@
 // AI helper (server only).
 // All active analysis uses the verified Lovable gateway; legacy custom secrets remain untouched.
-import { accessScope, blockedAccess, blockAccess } from "./ai-access.ts";
+import { accessScope, blockedAccess, blockAccess, clearAccess } from "./ai-access.ts";
 import { providerErrorMessage } from "./ai-error-policy.ts";
 import { AI_MODELS, textRequestOptions } from "./ai-config.ts";
 
@@ -33,11 +33,13 @@ export async function callAIText(opts: {
   gateway?: "default" | "lovable";
   timeoutMs?: number;
   maxTokens?: number;
+  /** Set only for a deliberate new user request after access may have been restored. */
+  recoverAccess?: boolean;
 }): Promise<{ text: string; usage: Record<string, number>; model: string; latencyMs: number }> {
   const ep = endpoint();
   const model = opts.model || ep.model;
   const scope = ep.custom ? "custom-provider" : await accessScope(ep.url, model);
-  const denied = await blockedAccess(scope);
+  const denied = opts.recoverAccess ? undefined : await blockedAccess(scope);
   if (denied) throw new AIError(403, denied);
   const started = Date.now();
   const body: Record<string, unknown> = {
@@ -69,6 +71,7 @@ export async function callAIText(opts: {
     throw new AIError(res.status, message);
   }
 
+  await clearAccess(scope);
   const json = await res.json();
   return {
     text: String(json?.choices?.[0]?.message?.content ?? "").trim(),
@@ -109,11 +112,13 @@ export async function callAIJson<T>(opts: {
   /** Hard wall-clock budget for this call. Keeps us under the 150s gateway limit. */
   timeoutMs?: number;
   maxTokens?: number;
+  /** Set only for a deliberate new user request after access may have been restored. */
+  recoverAccess?: boolean;
 }): Promise<{ data: T; usage: Record<string, number>; model: string; latencyMs: number }> {
   const ep = endpoint();
   const model = opts.model || ep.model;
   const scope = ep.custom ? "custom-provider" : await accessScope(ep.url, model);
-  const denied = await blockedAccess(scope);
+  const denied = opts.recoverAccess ? undefined : await blockedAccess(scope);
   if (denied) throw new AIError(403, denied);
   const started = Date.now();
   const budget = opts.timeoutMs ?? 55_000;
@@ -189,6 +194,7 @@ export async function callAIJson<T>(opts: {
     throw new AIError(res.status, message);
   }
 
+  await clearAccess(scope);
   const json = await res.json();
   const text: string = json?.choices?.[0]?.message?.content ?? "";
   let data: T;

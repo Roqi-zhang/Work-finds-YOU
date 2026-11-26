@@ -17,6 +17,11 @@ export function canRetryAI(status: number): boolean {
   return status === 429 || status >= 500;
 }
 
+/** A provider denial needs a deliberate new user request, never an automatic retry. */
+export function canRecoverAI(status: number): boolean {
+  return status === 403;
+}
+
 export function aiFailureStatus(status?: number): number {
   return status && status >= 400 && status <= 599 ? status : 500;
 }

@@ -16,3 +16,9 @@ export async function blockAccess(scope: string, message: string) {
   const { error } = await adminClient().from("ai_provider_access_blocks").upsert({ scope, status: 403, message });
   if (error) throw new Error("无法保存 AI 服务暂停状态");
 }
+
+/** A successful, explicitly user-initiated request proves access is available again. */
+export async function clearAccess(scope: string) {
+  const { error } = await adminClient().from("ai_provider_access_blocks").delete().eq("scope", scope);
+  if (error) throw new Error("无法更新 AI 服务权限状态");
+}

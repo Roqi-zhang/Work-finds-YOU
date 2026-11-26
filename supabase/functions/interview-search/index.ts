@@ -33,7 +33,7 @@ async function search(query: string, lang: string): Promise<Row[]> {
   }).filter(Boolean) as Row[];
 }
 
-async function runSearch(title: string, company: string) {
+async function runSearch(title: string, company: string, recoverAccess: boolean) {
   const q = interviewQueries(title, company);
   const queries = INTERVIEW_PLATFORMS.map(p => {
     const base = p.lang === "zh" ? q.zh : q.en;
@@ -48,6 +48,7 @@ async function runSearch(title: string, company: string) {
   if (!pool.length) return [];
 
   const { data } = await callAIJson<{ items: (Judgement & { date: string | null })[] }>({
+    recoverAccess,
     schemaName: "interview_judgement", timeoutMs: 45000, maxTokens: 3000,
     schema: { type: "object", additionalProperties: false, required: ["items"], properties: { items: { type: "array", items: { type: "object", additionalProperties: false, required: ["id", "isInterview", "sameCompany", "roleMatch", "date"], properties: {
       id: { type: "string" }, isInterview: { type: "boolean" }, sameCompany: { type: "boolean" },
@@ -64,7 +65,7 @@ async function runSearch(title: string, company: string) {
   return rankLinks(withDates, data.items).map(({ id: _id, ...r }) => r);
 }
 
-async function summarize(title: string, company: string, links: { url: string; title: string }[]) {
+async function summarize(title: string, company: string, links: { url: string; title: string }[], recoverAccess: boolean) {
   const pages = await Promise.all(links.slice(0, 5).map(async (l) => {
     try {
       const res = await fetch(`${GATEWAY}/scrape`, { method: "POST", headers: keys(), body: JSON.stringify({ url: l.url, formats: ["markdown"], onlyMainContent: true, timeout: 20000 }) });
@@ -76,7 +77,7 @@ async function summarize(title: string, company: string, links: { url: string; t
   }));
   const text = pages.filter(Boolean).join("\n\n---\n\n");
   if (!text) throw new AIError(502, "面经原文暂时无法读取，请直接打开链接查看");
-  const out = await callAIText({ timeoutMs: 45000, maxTokens: 1200, messages: [
+  const out = await callAIText({ recoverAccess, timeoutMs: 45000, maxTokens: 1200, messages: [
     { role: "system", content: `把下面几篇关于「${company}·${title}」的面经原文提炼成简洁中文要点，分三段：面试流程、高频问题（最多6条）、准备建议（最多3条）。只写原文中出现过的内容，不编造；每段用「· 」开头的短句列点，不用 markdown 标题符号。` },
     { role: "user", content: text },
   ] });
@@ -91,21 +92,22 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => null);
     const appKey = s(body?.appKey, 200), title = s(body?.title, 80), company = s(body?.company, 60);
     const action = body?.action === "summarize" ? "summarize" : "search";
+    const recoverAccess = body?.recoverAccess === true;
     if (!appKey || !title) return json({ error: "岗位信息不完整" }, 400);
     const db = adminClient();
     // Stop the whole search/scrape chain before paid retrieval when its AI provider is paused.
-    const denied = await blockedAccess(await accessScope("https://ai.gateway.lovable.dev/v1/chat/completions", MODEL));
+    const denied = recoverAccess ? undefined : await blockedAccess(await accessScope("https://ai.gateway.lovable.dev/v1/chat/completions", MODEL));
     if (denied) throw new AIError(403, denied);
 
     if (action === "summarize") {
       const { data: row } = await db.from("interview_searches").select("*").eq("user_id", user.id).eq("app_key", appKey).maybeSingle();
       if (!row || !(row.results as unknown[]).length) return json({ error: "还没有可总结的面经" }, 400);
-      const summary = await summarize(row.title, row.company || "", row.results as { url: string; title: string }[]);
+      const summary = await summarize(row.title, row.company || "", row.results as { url: string; title: string }[], recoverAccess);
       const { data } = await db.from("interview_searches").update({ summary }).eq("id", row.id).select().single();
       return json({ record: data });
     }
 
-    const results = await runSearch(title, company);
+    const results = await runSearch(title, company, recoverAccess);
     const { data, error } = await db.from("interview_searches").upsert(
       { user_id: user.id, app_key: appKey, title, company, results, summary: null, searched_at: new Date().toISOString() },
       { onConflict: "user_id,app_key" }).select().single();
