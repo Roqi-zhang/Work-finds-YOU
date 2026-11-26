@@ -1,13 +1,13 @@
 .p-jobprofile .layout { display: grid; grid-template-columns: 3fr 9fr; gap: 48px; align-items: start; }
 .p-jobprofile .side { display: flex; flex-direction: column; gap: 40px; position: sticky; top: 32px; }
 .p-jobprofile .side h1 { font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; color: var(--ink-strong); }
-.p-jobprofile .side p { font-size: 13px; opacity: .8; max-width: 32ch; }
+.p-jobprofile .side p { font-size: 15px; opacity: .8; max-width: 32ch; }
 .p-jobprofile .steps { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
-.p-jobprofile .step { display: flex; gap: 14px; align-items: baseline; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: .5; }
+.p-jobprofile .step { display: flex; gap: 14px; align-items: baseline; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; opacity: .5; }
 .p-jobprofile .step.on { opacity: 1; color: var(--ink-strong); }
-.p-jobprofile .step .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; }
+.p-jobprofile .step .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
 .p-jobprofile .actions { display: flex; gap: 16px; margin-top: 40px; }
-.p-jobprofile .btn { border: 0.5px solid var(--ink); padding: 12px 22px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; transition: all .3s var(--ease); border-radius: 999px; background: transparent; color: var(--ink); }
+.p-jobprofile .btn { border: 0.5px solid var(--ink); padding: 12px 22px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; transition: all .3s var(--ease); border-radius: 999px; background: transparent; color: var(--ink); }
 .p-jobprofile .btn:hover { background: var(--ink-strong); color: var(--paper); border-color: var(--ink-strong); }
 .p-jobprofile .btn.ghost { border-color: var(--line); }
 .p-jobprofile .btn[disabled] { opacity: .35; cursor: not-allowed; }
@@ -19,7 +19,7 @@
 
 @keyframes pulse { 0%,80%,100%{opacity:.2;transform:translateY(0)} 40%{opacity:1;transform:translateY(-2px)} }.p-jobprofile .stage { position: relative; border-left: 0.5px solid var(--line); padding-left: 48px; }
 .p-jobprofile .stage-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
-.p-jobprofile .stage-head .mode { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; }
+.p-jobprofile .stage-head .mode { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: 0.16em; }
 .p-jobprofile .petal-stage { display: flex; flex-direction: column; align-items: center; }
 .p-jobprofile /* ---------- main visual area: fixed box, .p-jobprofile contents swap ---------- */
 .visual {
@@ -50,8 +50,8 @@
         backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 60; }
 .p-jobprofile .mask.on { display: flex; }
 .p-jobprofile .dlg { width: 420px; background: var(--paper); border: 0.5px solid var(--ink); padding: 30px 30px 24px; }
-.p-jobprofile .dlg h5 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-strong); }
-.p-jobprofile .dlg p { font-size: 13px; line-height: 1.7; opacity: .8; margin-top: 14px; }
+.p-jobprofile .dlg h5 { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-strong); }
+.p-jobprofile .dlg p { font-size: 15px; line-height: 1.7; opacity: .8; margin-top: 14px; }
 .p-jobprofile .dlg .row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; }
 .p-jobprofile .dlg .btn { padding: 10px 20px; }
 .p-jobprofile /* ---------- resume card ---------- */
@@ -62,12 +62,12 @@
   opacity: 0; transform: translateY(14px); pointer-events: none;
   transition: opacity .45s var(--ease), transform .45s var(--ease);
 }
-.p-jobprofile .rcard .rname { font-size: 12px; letter-spacing: .06em; color: var(--ink-strong);
+.p-jobprofile .rcard .rname { font-size: 14px; letter-spacing: .06em; color: var(--ink-strong);
                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
-.p-jobprofile .rcard .rtag { position: absolute; top: 18px; right: 18px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; opacity: .55; }
+.p-jobprofile .rcard .rtag { position: absolute; top: 18px; right: 18px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; opacity: .55; }
 .p-jobprofile .rcard .lines { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
 .p-jobprofile .rcard .lines i { display: block; height: 0.5px; background: var(--line); }
-.p-jobprofile .rcard .rmeta { margin-top: auto; display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
+.p-jobprofile .rcard .rmeta { margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
 .p-jobprofile .rcard .scan { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); opacity: 0; }
 .p-jobprofile .petal-stage[data-state="ready"] .rcard { cursor: pointer; }
 .p-jobprofile .petal-stage[data-state="ready"] .rcard:hover { border-color: var(--ink-strong); }
@@ -81,12 +81,12 @@
 
 @keyframes scan { from { top: 0; } to { top: 100%; } }
 @keyframes breathe { 0%,100% { opacity: .12; } 50% { opacity: .26; } }.p-jobprofile .petal-stage[data-state="bloomed"] .flower-svg { opacity: 1; }
-.p-jobprofile .state-line { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .55; margin-top: 6px; min-height: 16px; text-align: center; }
+.p-jobprofile .state-line { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; opacity: .55; margin-top: 6px; min-height: 16px; text-align: center; }
 .p-jobprofile .state-line.script { font-family: "Parisienne", "Caveat", cursive; font-size: 38px; letter-spacing: 0; text-transform: none;
                      opacity: .8; color: var(--ink-strong); line-height: 1.2; margin-top: 2px; }
 .p-jobprofile .stage-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 22px; text-align: center; }
 .p-jobprofile .btnrow { display: flex; align-items: center; gap: 12px; }
-.p-jobprofile .hintline { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .4; }
+.p-jobprofile .hintline { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .4; }
 .p-jobprofile /* hover evidence card */
 .tip {
   position: absolute; pointer-events: none; z-index: 20;
@@ -95,27 +95,27 @@
   opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease), transform .25s var(--ease);
 }
 .p-jobprofile .tip.on { opacity: 1; transform: translateY(0); }
-.p-jobprofile .tip h5 { font-size: 12px; letter-spacing: 0.1em; color: var(--ink-strong); margin-bottom: 2px; display: flex; justify-content: space-between; }
+.p-jobprofile .tip h5 { font-size: 14px; letter-spacing: 0.1em; color: var(--ink-strong); margin-bottom: 2px; display: flex; justify-content: space-between; }
 .p-jobprofile .tip h5 b { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; opacity: .6; }
 .p-jobprofile .tip .row { margin-top: 8px; }
-.p-jobprofile .tip .k { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .5; }
-.p-jobprofile .tip .v { font-size: 12px; line-height: 1.55; }
+.p-jobprofile .tip .k { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .5; }
+.p-jobprofile .tip .v { font-size: 14px; line-height: 1.55; }
 .p-jobprofile .legend { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; margin-top: 48px; padding-bottom: 40px; }
 .p-jobprofile .legend .g { border-top: 0.5px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 22px; }
-.p-jobprofile .legend .g > h4 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-strong); }
+.p-jobprofile .legend .g > h4 { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-strong); }
 .p-jobprofile .legend .p { display: flex; flex-direction: column; gap: 7px; }
-.p-jobprofile .legend .p .ph { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-strong); }
-.p-jobprofile .legend .p .ph em { font-style: normal; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .45; margin-left: 8px; }
-.p-jobprofile .legend .p .ph b { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; font-size: 12px; opacity: .7; }
+.p-jobprofile .legend .p .ph { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: var(--ink-strong); }
+.p-jobprofile .legend .p .ph em { font-style: normal; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .45; margin-left: 8px; }
+.p-jobprofile .legend .p .ph b { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; font-size: 14px; opacity: .7; }
 .p-jobprofile .legend .bar { display: flex; gap: 4px; }
 .p-jobprofile .legend .bar i { flex: 1; height: 3px; border: 0.5px solid var(--line); }
 .p-jobprofile .legend .bar i.on { background: var(--ink); border-color: var(--ink); }
 .p-jobprofile .legend .bar.none i { border-style: dashed; }
 .p-jobprofile .legend .p dl { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
-.p-jobprofile .legend .p .r { display: flex; gap: 10px; font-size: 11.5px; line-height: 1.5; }
-.p-jobprofile .legend .p .r .k { flex: 0 0 62px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; opacity: .45; padding-top: 2px; }
+.p-jobprofile .legend .p .r { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.5; }
+.p-jobprofile .legend .p .r .k { flex: 0 0 62px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .45; padding-top: 2px; }
 .p-jobprofile .legend .p .r .v { opacity: .85; }
-.p-jobprofile .legend .p .str { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; letter-spacing: .12em; opacity: .5; }
+.p-jobprofile .legend .p .str { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; letter-spacing: .12em; opacity: .5; }
 .p-jobprofile .legend .g.fade { animation: fadeUp .5s var(--ease) both; }
 
 @keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }.p-jobprofile /* ---------- merge transition overlay ---------- */
@@ -131,7 +131,7 @@
 .p-jobprofile .merge .role { right: 0; transform: translateX(0) scale(.92); }
 .p-jobprofile .merge.go .mine { transform: translateX(160px) scale(1.02); opacity: .75; }
 .p-jobprofile .merge.go .role { transform: translateX(-160px) scale(1.02); opacity: .75; }
-.p-jobprofile .merge .cap { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: .55; }
+.p-jobprofile .merge .cap { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; opacity: .55; }
 .p-jobprofile .merge .caps { display: flex; gap: 60px; }
 
 @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
@@ -139,16 +139,16 @@
 .p-jobprofile .evi { display: block; }
 .p-jobprofile .evi-i { display: block; border-left: .5px solid var(--line, #D4D4D4); padding: 0 0 0 10px; margin: 0 0 8px; }
 .p-jobprofile .evi-i:last-child { margin-bottom: 0; }
-.p-jobprofile .evi-m { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #888; margin-bottom: 3px; }
-.p-jobprofile .evi-r { display: block; font-size: 12px; line-height: 1.6; margin-bottom: 3px; }
-.p-jobprofile .evi-q { display: block; font-size: 12px; line-height: 1.6; opacity: .7; }
+.p-jobprofile .evi-m { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+.p-jobprofile .evi-r { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 3px; }
+.p-jobprofile .evi-q { display: block; font-size: 14px; line-height: 1.6; opacity: .7; }
 
 /* key points block (shared by JobProfile / Snapshot) */
 .p-jobprofile .legend .kp .kp-i { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-bottom: .5px solid var(--line); }
 .p-jobprofile .legend .kp .kp-i:last-child { border-bottom: 0; }
-.p-jobprofile .legend .kp .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; opacity: .5; }
-.p-jobprofile .legend .kp .kp-t { font-size: 13px; margin-bottom: 3px; }
-.p-jobprofile .legend .kp .kp-d { font-size: 12px; line-height: 1.6; opacity: .7; }
+.p-jobprofile .legend .kp .k { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .18em; opacity: .5; }
+.p-jobprofile .legend .kp .kp-t { font-size: 15px; margin-bottom: 3px; }
+.p-jobprofile .legend .kp .kp-d { font-size: 14px; line-height: 1.6; opacity: .7; }
 
 /* panel-wide drop zone: any spot in the job card accepts a dragged file */
 .p-jobprofile .layout { border: 0.5px dashed transparent; transition: border-color .3s var(--ease); }
@@ -157,11 +157,11 @@
 /* Fused role knowledge: inline footnotes + trailing source list */
 .p-jobprofile .legend .kf { display: block; margin-top: 6px; }
 .p-jobprofile .legend .kf .kb { opacity: .55; margin-right: 4px; }
-.p-jobprofile sup.fn a, .p-jobprofile .sources sup a { font-size: 9px; margin-left: 2px; text-decoration: none; color: inherit; opacity: .7; }
+.p-jobprofile sup.fn a, .p-jobprofile .sources sup a { font-size: 11px; margin-left: 2px; text-decoration: none; color: inherit; opacity: .7; }
 .p-jobprofile .sources { margin-top: 32px; }
 .p-jobprofile .sources h4 { margin-bottom: 12px; }
 .p-jobprofile .sources ol { list-style: none; padding: 0; margin: 0; }
-.p-jobprofile .sources li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 12px; line-height: 1.6; padding: 6px 0; scroll-margin-top: 80px; }
+.p-jobprofile .sources li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 14px; line-height: 1.6; padding: 6px 0; scroll-margin-top: 80px; }
 .p-jobprofile .sources li:target { background: hsl(var(--muted)); }
 .p-jobprofile .sources .meta { opacity: .6; }
-.p-jobprofile .sources .note { font-size: 11px; opacity: .55; margin-top: 10px; }
+.p-jobprofile .sources .note { font-size: 13px; opacity: .55; margin-top: 10px; }

@@ -13,15 +13,15 @@
 .p-home .hero .zh {
   font-size: 22px; letter-spacing: 0.02em; margin-top: 28px; color: var(--ink); max-width: 22ch;
 }
-.p-home .hero .en-sub { font-size: 13px; opacity: .6; margin-top: 8px; letter-spacing: 0.02em; }
+.p-home .hero .en-sub { font-size: 15px; opacity: .6; margin-top: 8px; letter-spacing: 0.02em; }
 .p-home .hero .slogan {
-  font-size: 14px; line-height: 1.8; margin-top: 20px; max-width: 34ch;
+  font-size: 16px; line-height: 1.8; margin-top: 20px; max-width: 34ch;
   color: var(--ink); opacity: .75; letter-spacing: 0.01em;
 }
-.p-home .hero .slogan .en { display: block; margin-top: 6px; font-size: 12px; opacity: .7; }
+.p-home .hero .slogan .en { display: block; margin-top: 6px; font-size: 14px; opacity: .7; }
 
 .p-home .hero .meta { display: flex; justify-content: space-between; align-items: end; }
-.p-home .hero .meta .caption { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; }
+.p-home .hero .meta .caption { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; }
 .p-home /* dial */
 .dial-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
 .p-home .dial { width: 560px; height: 560px; position: relative; }
@@ -29,10 +29,10 @@
 .p-home .dial .ring { fill: none; stroke: var(--line); stroke-width: 0.5; }
 .p-home .dial .tickline { stroke: var(--line); stroke-width: 0.5; }
 .p-home .dial .tick-label {
-  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; fill: var(--ink);
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; fill: var(--ink);
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
-.p-home .dial .tick-title { font-size: 15px; fill: var(--ink-strong); letter-spacing: 0.02em; }
+.p-home .dial .tick-title { font-size: 17px; fill: var(--ink-strong); letter-spacing: 0.02em; }
 .p-home .dial .tick-node {
   fill: var(--paper); stroke: var(--ink); stroke-width: 0.5;
   cursor: pointer; transition: all .4s var(--ease);
@@ -50,7 +50,7 @@
   cursor: pointer; transition: all .4s var(--ease);
 }
 .p-home .cta:hover { background: var(--ink-strong); color: var(--paper); }
-.p-home .cta .k { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; opacity: .6; }
+.p-home .cta .k { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; opacity: .6; }
 .p-home .cta .t { font-size: 20px; letter-spacing: 0.02em; color: var(--ink-strong); }
 .p-home .cta:hover .t, .p-home .cta:hover .k { color: var(--paper); opacity: 1; }
 .p-home /* bottom trio */
@@ -64,14 +64,14 @@
   display: flex; flex-direction: column; gap: 12px;
 }
 .p-home .trio > div:last-child { border-right: 0; padding-right: 0; }
-.p-home .trio .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.22em; opacity: .55; }
+.p-home .trio .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: 0.22em; opacity: .55; }
 .p-home .trio h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-strong); }
-.p-home .trio p { font-size: 13px; opacity: .8; max-width: 34ch; }
+.p-home .trio p { font-size: 15px; opacity: .8; max-width: 34ch; }
 .p-home /* marquee */
 .marquee {
   margin-top: 48px; border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);
   padding: 14px 0; overflow: hidden; white-space: nowrap;
-  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
 }
 .p-home .marquee span { display: inline-block; padding-right: 64px; animation: slide 22s linear infinite; }
 
@@ -96,7 +96,7 @@
 .bloom-cta:hover .bloom-ring path, .bloom-cta:focus-visible .bloom-ring path { animation: ringDraw 0.9s var(--ease), ringWobble 1.2s ease-in-out .9s infinite; }
 .bloom-cta:hover span { transform: rotate(-2deg) scale(1.04); }
 .bloom-cta:focus-visible { outline: none; }
-.bloom-sub { font-size: 12px; letter-spacing: .14em; opacity: .55; }
+.bloom-sub { font-size: 14px; letter-spacing: .14em; opacity: .55; }
 @keyframes ringDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes ringWobble { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg) translateY(-1px); } }
 @media (prefers-reduced-motion: reduce) { .bloom-ring path { animation: none !important; } }

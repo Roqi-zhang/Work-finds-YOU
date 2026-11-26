@@ -1,10 +1,10 @@
 .p-delivery .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
 .p-delivery .head h1 { font-size: 88px; font-weight: 500; letter-spacing: -0.035em; line-height: 0.9; color: var(--ink-strong); }
-.p-delivery .head p { max-width: 36ch; opacity: .8; font-size: 14px; }
+.p-delivery .head p { max-width: 36ch; opacity: .8; font-size: 16px; }
 .p-delivery .top-tools {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 0;
-  margin-bottom: 48px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  margin-bottom: 48px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
 }
 .p-delivery .top-tools .l { display: flex; gap: 28px; align-items: center; }
 .p-delivery .top-tools .l a { border-bottom: 0.5px solid var(--ink-strong); padding-bottom: 2px; }
@@ -19,7 +19,7 @@
 }
 .p-delivery .entry .date {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .55;
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .55;
   line-height: 1.6;
 }
 .p-delivery .entry .date .d { display: block; font-size: 34px; color: var(--ink-strong); letter-spacing: -0.02em; margin-bottom: 4px; font-family: inherit; opacity: 1; }
@@ -28,15 +28,15 @@
   font-size: 30px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; color: var(--ink-strong);
   margin-bottom: 4px;
 }
-.p-delivery .entry .sub { font-size: 13px; opacity: .7; letter-spacing: 0.02em; margin-bottom: 20px; }
+.p-delivery .entry .sub { font-size: 15px; opacity: .7; letter-spacing: 0.02em; margin-bottom: 20px; }
 .p-delivery .entry .sub .mark { margin-left: 10px; }
-.p-delivery .entry p { font-size: 15px; max-width: 62ch; line-height: 1.7; }
+.p-delivery .entry p { font-size: 17px; max-width: 62ch; line-height: 1.7; }
 .p-delivery .entry .quote {
   border-left: 0.5px solid var(--ink); padding-left: 18px; margin: 18px 0;
-  font-size: 15px; opacity: .8; font-style: italic;
+  font-size: 17px; opacity: .8; font-style: italic;
 }
 .p-delivery .entry .foot {
-  display: flex; gap: 20px; margin-top: 20px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: .6;
+  display: flex; gap: 20px; margin-top: 20px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; opacity: .6;
 }
 .p-delivery .entry .foot a { border-bottom: 0.5px solid var(--line); padding-bottom: 2px; }
 .p-delivery .entry .foot a:hover { color: var(--ink-strong); border-color: var(--ink-strong); }
@@ -48,7 +48,7 @@
   height: 720px;
   display: flex; flex-direction: column; gap: 22px;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
 }
 .p-delivery .rail .caption { position: absolute; left: 24px; top: -22px; }
 .p-delivery .rail .dot { position: relative; display: flex; align-items: center; gap: 12px; opacity: .55; transition: opacity .3s var(--ease); }
@@ -59,32 +59,32 @@
 .p-delivery .rail .dot.on { opacity: 1; color: var(--ink-strong); }
 .p-delivery .rail .dot.on::before { background: var(--ink-strong); border-color: var(--ink-strong); }
 .p-delivery .rail .dot .m { flex: 1; opacity: .8; }
-.p-delivery .rail .dot .t { font-size: 9px; opacity: .5; }
+.p-delivery .rail .dot .t { font-size: 11px; opacity: .5; }
 .p-delivery .stats {
   margin-top: 40px; padding-top: 24px; border-top: 0.5px solid var(--line);
   display: flex; flex-direction: column; gap: 14px;
 }
-.p-delivery .stats .r { display: flex; justify-content: space-between; font-size: 12px; }
+.p-delivery .stats .r { display: flex; justify-content: space-between; font-size: 14px; }
 .p-delivery .stats .r span:last-child { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--ink-strong); }
 .p-delivery /* status dropdown (swiss, .p-delivery no native chrome) */
 .status-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; }
-.p-delivery .status-row .lb { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .5;
+.p-delivery .status-row .lb { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .5;
   font-family: "JetBrains Mono", ui-monospace, monospace; }
 .p-delivery .status-sel { position: relative; display: inline-block; }
 .p-delivery .status-sel select {
   appearance: none; -webkit-appearance: none; background: transparent; color: inherit;
   border: 0.5px solid var(--line); border-radius: 0; padding: 6px 30px 6px 12px;
-  font: inherit; font-size: 12px; letter-spacing: 0.06em; cursor: pointer;
+  font: inherit; font-size: 14px; letter-spacing: 0.06em; cursor: pointer;
   transition: border-color .3s var(--ease);
 }
 .p-delivery .status-sel select:hover, .p-delivery .status-sel select:focus { border-color: var(--ink-strong); outline: none; }
 .p-delivery .status-sel::after {
   content: "↓"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
-  font-size: 10px; opacity: .5; pointer-events: none;
+  font-size: 12px; opacity: .5; pointer-events: none;
 }
 .p-delivery .entry .foot button {
   background: none; border: none; padding: 0 0 2px; font: inherit;
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
   border-bottom: 0.5px solid var(--line); cursor: pointer; color: inherit;
 }
 .p-delivery .entry .foot button:hover { color: var(--ink-strong); border-color: var(--ink-strong); }
@@ -96,13 +96,13 @@
 /* toolbar: search + manual add */
 .p-delivery .top-tools .link-btn {
   background: none; border: none; padding: 0 0 2px; font: inherit;
-  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
   border-bottom: 0.5px solid var(--ink-strong); cursor: pointer; color: inherit;
 }
 .p-delivery .top-tools .search {
   appearance: none; background: transparent; color: inherit;
   border: 0.5px solid var(--line); border-radius: 0; padding: 8px 14px;
-  font: inherit; font-size: 12px; letter-spacing: 0.06em; width: 260px;
+  font: inherit; font-size: 14px; letter-spacing: 0.06em; width: 260px;
   transition: border-color .3s var(--ease); text-transform: none;
 }
 .p-delivery .top-tools .search:focus { border-color: var(--ink-strong); outline: none; }
@@ -115,17 +115,17 @@
 }
 .p-delivery .mask.on { display: flex; }
 .p-delivery .dlg { width: 460px; background: var(--paper); border: 0.5px solid var(--ink); padding: 30px; }
-.p-delivery .dlg h5 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-strong); }
+.p-delivery .dlg h5 { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-strong); }
 .p-delivery .dlg .fields { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
 .p-delivery .dlg label { display: flex; flex-direction: column; gap: 6px; }
 .p-delivery .dlg label span {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .55;
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; opacity: .55;
 }
 .p-delivery .dlg input,
 .p-delivery .dlg select,
 .p-delivery .dlg textarea {
-  appearance: none; background: transparent; color: inherit; font: inherit; font-size: 13px;
+  appearance: none; background: transparent; color: inherit; font: inherit; font-size: 15px;
   border: 0.5px solid var(--line); border-radius: 0; padding: 8px 12px; resize: vertical;
 }
 .p-delivery .dlg input:focus,
@@ -138,19 +138,19 @@
 .iv-dialog { background: var(--paper); color: var(--ink); padding: 32px; }
 .iv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-right: 24px; }
 .iv-title { font-size: 20px; font-weight: 400; line-height: 1.3; }
-.iv-meta { font-size: 11px; letter-spacing: 0.16em; opacity: .55; margin-top: 6px; }
+.iv-meta { font-size: 13px; letter-spacing: 0.16em; opacity: .55; margin-top: 6px; }
 .iv-icon { background: none; border: 0.5px solid var(--line); padding: 7px; cursor: pointer; color: inherit; }
 .iv-icon:hover { border-color: var(--ink-strong); }
-.iv-empty { font-size: 14px; opacity: .65; margin: 18px 0; }
+.iv-empty { font-size: 16px; opacity: .65; margin: 18px 0; }
 .iv-list { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-direction: column; gap: 14px; }
 .iv-list li { display: flex; gap: 14px; }
-.iv-n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; opacity: .45; padding-top: 4px; }
-.iv-list a { font-size: 15px; line-height: 1.4; border-bottom: 0.5px solid var(--line); }
+.iv-n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; opacity: .45; padding-top: 4px; }
+.iv-list a { font-size: 17px; line-height: 1.4; border-bottom: 0.5px solid var(--line); }
 .iv-list a:hover { color: var(--ink-strong); border-color: var(--ink-strong); }
-.iv-sub { display: block; font-size: 11px; opacity: .5; margin-top: 3px; letter-spacing: 0.06em; }
+.iv-sub { display: block; font-size: 13px; opacity: .5; margin-top: 3px; letter-spacing: 0.06em; }
 .iv-sum { margin-top: 24px; }
-.iv-sum pre { white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.7; }
-.iv-btn { background: none; border: 0.5px solid var(--ink); padding: 8px 16px; font: inherit; font-size: 12px; letter-spacing: 0.12em; cursor: pointer; color: inherit; }
+.iv-sum pre { white-space: pre-wrap; font: inherit; font-size: 16px; line-height: 1.7; }
+.iv-btn { background: none; border: 0.5px solid var(--ink); padding: 8px 16px; font: inherit; font-size: 14px; letter-spacing: 0.12em; cursor: pointer; color: inherit; }
 .iv-btn:hover { background: var(--ink-strong); color: var(--paper); }
-.iv-more { margin-top: 26px; font-size: 11px; opacity: .6; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.iv-more { margin-top: 26px; font-size: 13px; opacity: .6; display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .iv-more a { border-bottom: 0.5px solid var(--line); }
