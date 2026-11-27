@@ -147,3 +147,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Reading text = serif; handwriting kept only for brand elements (titles, nav, buttons, marks) */
 body *:not(svg):not(path) { font-family: var(--serif) !important; }
 body :is(h1,h2,h3,.caption,.logo,.topbar,.topbar *,button,.btn,.mark,[class*="title"],[class*="-hd"],nav,nav *) { font-family: var(--hand) !important; }
+/* pool hint is reading text, not a brand caption */
+.pool-bar .caption { font-family: var(--serif) !important; text-transform: none; letter-spacing: .02em; }

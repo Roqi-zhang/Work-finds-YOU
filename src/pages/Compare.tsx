@@ -166,7 +166,6 @@ export default function Compare() {
               ))}
               <circle className="center" r="52" />
               <text className="center-label" y="-2">YOU</text>
-              <text className="center-sub" y="16">Match core</text>
               {jobs.map((j) => {
                 const p = pos[j.id];
                 const on = selected.includes(j.id);
