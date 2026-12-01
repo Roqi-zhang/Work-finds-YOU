@@ -12,7 +12,7 @@ import l7 from "@/assets/home/l7.png.asset.json";
 import l8 from "@/assets/home/l8.png.asset.json";
 import l9 from "@/assets/home/l9.png.asset.json";
 import l10 from "@/assets/home/l10.png.asset.json";
-import l11 from "@/assets/home/s-bold.png.asset.json";
+import l11 from "@/assets/home/s.png.asset.json";
 import flower from "@/assets/home/flower.png.asset.json";
 import "@/styles/pages/home.css";
 
