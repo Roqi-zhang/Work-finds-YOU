@@ -116,4 +116,4 @@
 :root[data-theme="dark"] .hand-flower, :root[data-theme="dark"] .hand-title .hl, .dark .hand-flower, .dark .hand-title .hl { filter: invert(1); }
 .hand-cta { margin-top: 32px; font-size: 26px; letter-spacing: .12em; padding: 6px 30px; border: 1.2px solid var(--ink-strong); border-radius: 999px 900px 999px 880px; color: var(--ink-strong); transition: transform .3s; }
 .hand-cta:hover { transform: rotate(-2deg); }
-@media (max-width: 720px) { .hand-title { gap: 22px; } .hand-title .hl { height: 52px; } .hand-date { font-size: 24px; } }
+@media (max-width: 720px) { .hand-title { gap: 16px; } .hand-title .hl { height: 52px; } .hand-date { font-size: 24px; } }

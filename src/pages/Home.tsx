@@ -12,12 +12,13 @@ import l7 from "@/assets/home/l7.png.asset.json";
 import l8 from "@/assets/home/l8.png.asset.json";
 import l9 from "@/assets/home/l9.png.asset.json";
 import l10 from "@/assets/home/l10.png.asset.json";
+import l11 from "@/assets/home/l11.png.asset.json";
 import flower from "@/assets/home/flower.png.asset.json";
 import "@/styles/pages/home.css";
 
 const WORDS = [
   [{ a: l0, c: "W" }, { a: l1, c: "o" }, { a: l2, c: "r" }, { a: l3, c: "k" }],
-  [{ a: l4, c: "f" }, { a: l5, c: "i" }, { a: l6, c: "n" }, { a: l7, c: "d" }],
+  [{ a: l4, c: "f" }, { a: l5, c: "i" }, { a: l6, c: "n" }, { a: l7, c: "d" }, { a: l11, c: "s" }],
   [{ a: l8, c: "Y" }, { a: l9, c: "O" }, { a: l10, c: "U" }],
 ];
 
@@ -57,7 +58,7 @@ export default function Home() {
         <TopBar />
       </main>
       <section className="hand-hero">
-        <h1 className="hand-title" aria-label="Work find YOU">
+        <h1 className="hand-title" aria-label="Work finds YOU">
           {WORDS.map((w, i) => (
             <span key={i} className="hw">
               {w.map((l, k) => <Letter key={k} src={l.a.url} ch={l.c} />)}
