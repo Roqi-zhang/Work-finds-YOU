@@ -107,6 +107,7 @@
 .hand-title { display: flex; gap: 46px; align-items: flex-end; margin: 0; }
 .hand-title .hw { display: inline-flex; align-items: flex-end; gap: 4px; }
 .hand-title .hl { height: 92px; width: auto; display: block; transform-origin: 50% 90%; user-select: none; }
+.hand-title .hl[data-ch="s"] { height: 119.6px; }
 .hand-title .hl.wiggle { animation: hlWiggle .7s ease-in-out; }
 @keyframes hlWiggle { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-12deg)} 40%{transform:rotate(10deg)} 60%{transform:rotate(-6deg)} 80%{transform:rotate(3deg)} }
 .hand-date { margin-top: 28px; text-align: center; font-size: 36px; line-height: 1.3; letter-spacing: .04em; color: var(--ink-strong); }
@@ -116,4 +117,4 @@
 :root[data-theme="dark"] .hand-flower, :root[data-theme="dark"] .hand-title .hl, .dark .hand-flower, .dark .hand-title .hl { filter: invert(1); }
 .hand-cta { margin-top: 32px; font-size: 26px; letter-spacing: .12em; padding: 6px 30px; border: 1.2px solid var(--ink-strong); border-radius: 999px 900px 999px 880px; color: var(--ink-strong); transition: transform .3s; }
 .hand-cta:hover { transform: rotate(-2deg); }
-@media (max-width: 720px) { .hand-title { gap: 16px; } .hand-title .hl { height: 52px; } .hand-date { font-size: 24px; } }
+@media (max-width: 720px) { .hand-title { gap: 16px; } .hand-title .hl { height: 52px; } .hand-title .hl[data-ch="s"] { height: 67.6px; } .hand-date { font-size: 24px; } }
